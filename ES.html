@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ES6</title>
+</head>
+<body style="font-family:Arial;background:rgb(241, 150, 59);padding:20px;">
+
+<h2>ES6 Tasks</h2>
+
+<p id="var"></p>
+<p id="template"></p>
+<p id="default"></p>
+<p id="destruct"></p>
+<p id="spread"></p>
+<p id="rest"></p>
+<p id="arrow"></p>
+<p id="class"></p>
+
+<script>
+let x = 10;
+const y = 20;
+document.getElementById("var").innerText = "let & const: " + x + " " + y;
+
+const name = "Kanish";
+document.getElementById("template").innerText = "Template: Hello " + name;
+
+function greet(name = "User"){
+    return "Hi " + name;
+}
+document.getElementById("default").innerText = "Default: " + greet();
+
+const arr = [1,2,3];
+const a = arr[0];
+const b = arr[1];
+const c = arr[2];
+document.getElementById("destruct").innerText = "Destructuring: " + a + " " + b + " " + c;
+
+const copy = arr.slice();
+document.getElementById("spread").innerText = "Spread: " + copy;
+
+function total(){
+    let sum = 0;
+    for(let i=0;i<arguments.length;i++){
+        sum += arguments[i];
+    }
+    return sum;
+}
+document.getElementById("rest").innerText = "Rest: " + total(1,2,3,4);
+
+const add = function(a,b){
+    return a + b;
+};
+document.getElementById("arrow").innerText = "Arrow: " + add(5,3);
+
+function Person(name){
+    this.name = name;
+    this.greet = function(){
+        return "Hello " + this.name;
+    }
+}
+const p1 = new Person("Kanish");
+document.getElementById("class").innerText = "Class: " + p1.greet();
+</script>
+
+</body>
+</html>
